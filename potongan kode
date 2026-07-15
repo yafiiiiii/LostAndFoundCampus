@@ -1,0 +1,54 @@
+databaseReference = FirebaseDatabase.getInstance().getReference("Barang");
+Kode di atas digunakan untuk menghubungkan aplikasi dengan Firebase Realtime Database pada node Barang sehingga aplikasi dapat menyimpan maupun mengambil data laporan.
+
+mAuth.signInWithEmailAndPassword(email, password)
+        .addOnCompleteListener(task -> {
+
+            if (task.isSuccessful()) {
+
+                Intent intent = new Intent(
+                        LoginActivity.this,
+                        DashboardActivity.class
+                );
+
+                startActivity(intent);
+                finish();
+
+            }
+
+        });
+        Kode tersebut digunakan untuk melakukan proses login menggunakan email dan password. Apabila login berhasil maka pengguna akan diarahkan ke halaman Dashboard.
+
+        mAuth.createUserWithEmailAndPassword(email, password)
+        Kode digunakan untuk membuat akun baru menggunakan Firebase Authentication.
+
+        databaseReference.child(id)
+        .setValue(barang);
+        Kode digunakan untuk menyimpan data laporan barang ke Firebase Realtime Database menggunakan ID yang unik.
+
+        databaseReference.addValueEventListener(new ValueEventListener() {
+
+    @Override
+    public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+    }
+
+});
+Kode digunakan untuk membaca data dari Firebase secara realtime sehingga setiap perubahan data langsung ditampilkan pada aplikasi.
+
+adapter = new BarangAdapter(listBarang);
+
+recyclerView.setAdapter(adapter);
+Kode digunakan untuk menghubungkan data barang dengan RecyclerView agar seluruh laporan dapat ditampilkan dalam bentuk daftar.
+
+FirebaseDatabase.getInstance()
+        .getReference("Barang")
+        .child(idBarang)
+        .updateChildren(data);
+        Kode digunakan untuk memperbarui data laporan yang telah tersimpan di Firebase.
+
+        FirebaseDatabase.getInstance()
+        .getReference("Barang")
+        .child(idBarang)
+        .removeValue();
+        Kode digunakan untuk menghapus data laporan dari Firebase Realtime Database.
